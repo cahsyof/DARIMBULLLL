@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DARIMBULL</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ff9ad5,#c8a2ff);
+height:100vh;
+overflow:hidden;
+}
+
+.slide{
+display:none;
+height:100vh;
+width:100%;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+padding:20px;
+text-align:center;
+}
+
+.active{
+display:flex;
+}
+
+h1{
+color:white;
+margin-bottom:20px;
+}
+
+p{
+color:white;
+max-width:500px;
+line-height:1.6;
+margin-bottom:20px;
+}
+
+button{
+padding:15px 30px;
+border:none;
+border-radius:50px;
+font-size:18px;
+cursor:pointer;
+margin:10px;
+}
+
+#yesBtn{
+background:#4CAF50;
+color:white;
+transition:0.3s;
+}
+
+#noBtn{
+background:#ff4d4d;
+color:white;
+position:relative;
+}
+
+.gallery{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:15px;
+}
+
+.gallery img{
+width:150px;
+height:150px;
+object-fit:cover;
+border-radius:15px;
+box-shadow:0 0 15px rgba(0,0,0,.3);
+}
+
+.next{
+background:white;
+color:#ff4da6;
+font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Slide 1 -->
+<div class="slide active" id="slide1">
+<h1>Alowwww cantikknya CAHAYA ❤️</h1>
+
+<p>
+ASSALAMU'ALAIKUM WR.WB.
+Sebelumnya dengan hormat pesan ini saya berikan kepada penerima yang bernama:TASYA NURKAMILA CEWEK TERCANTIK TERIMUT TERGEMAS TERSAYANG,Pada suatu hari dimana matahari kehilangan sinarnya, rembulan kehilangan bintangnya dan hari kehilangan dirinya, senyum yang indah terpancar dipagi hari terekam hanya beberapa detik tergantikan oleh cemberut yang mucul dari asal senyuman manis berada, omakkk puitis banget akohh ekh SAAYANGGGGG MAAFFFFFFFFFF, KANGENNNNN TAYANGGGGG UDAH DONG DIEMINNYA HIKS HIKSS CAHAYAA KESSEPIANNNN HIKS HIKKSS KANGENNNNN BEYATTTTTTTTT....MAAFYAA CANTIKKUU IMUTTKUU LUCUKKUU GEMASKUUUUUUU
+</p>
+
+<button class="next" onclick="nextSlide(2)">
+Lanjut Sayang ➜
+</button>
+</div>
+
+<!-- Slide 2 -->
+<div class="slide" id="slide2">
+<h1>Kamu Mau Maafin Aku? 😖</h1>
+
+<div>
+<button id="yesBtn">Iya ❤️</button>
+<button id="noBtn">Nda 😠</button>
+</div>
+</div>
+
+<!-- Slide 3 -->
+<div class="slide" id="slide3">
+<h1>Mweheheh Mamaciii Tayangg ❤️</h1>
+
+<p>
+Aku nda bakal mengulanginya agyyy.
+Makasih udah ngasih kesempatan.
+</p>
+
+<div class="gallery">
+<img src="1781954414493.jpg">
+<img src="1781954414594.jpg">
+<img src="1781954518224.jpg">
+<img src="1781954518284.jpg">
+</div>
+</div>
+
+<script>
+
+function nextSlide(n){
+
+document.querySelectorAll(".slide")
+.forEach(s=>s.classList.remove("active"));
+
+document.getElementById("slide"+n)
+.classList.add("active");
+
+}
+
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+
+let size = 1;
+
+function moveButton(){
+
+const x = Math.random()*(window.innerWidth-120);
+const y = Math.random()*(window.innerHeight-80);
+
+noBtn.style.position="absolute";
+noBtn.style.left=x+"px";
+noBtn.style.top=y+"px";
+
+size += 0.15;
+yesBtn.style.transform=`scale(${size})`;
+
+}
+
+noBtn.addEventListener("mouseover",moveButton);
+noBtn.addEventListener("click",moveButton);
+noBtn.addEventListener("touchstart",moveButton);
+
+yesBtn.addEventListener("click",()=>{
+
+document.querySelectorAll(".slide")
+.forEach(s=>s.classList.remove("active"));
+
+document.getElementById("slide3")
+.classList.add("active");
+
+});
+
+</script>
+
+</body>
+</html>
